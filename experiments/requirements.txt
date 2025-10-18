@@ -1,0 +1,7 @@
+mlflow
+scikit-learn
+prometheus_client
+pandas
+numpy
+psycopg2-binary
+boto3

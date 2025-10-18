@@ -1,0 +1,15 @@
+import cloudpickle
+import mlflow
+from sklearn.ensemble import RandomForestClassifier
+
+model = RandomForestClassifier(n_estimators=100, random_state=42)
+model.fit(X_train, y_train)
+
+with open('model.pkl', 'wb') as f:
+    cloudpickle.dump(model, f)
+
+
+model = mlflow.sklearn.load_model("best_model/")
+
+predictions = model.predict(X_test)
+
